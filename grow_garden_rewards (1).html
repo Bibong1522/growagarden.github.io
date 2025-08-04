@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grow A Garden - Jandel Giveaway</title>
+  <meta name="description" content="Claim your exclusive Roblox Grow A Garden rewards! Get Raccoon, Kitsune, and Corrupted Kitsune items. Join thousands of players in our giveaway event." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #2e1c0f;
+      font-family: 'Courier New', Courier, monospace;
+      color: #00ff00;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 16px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+      margin-bottom: 8px;
+      animation: glowPulse 2s ease-in-out infinite alternate;
+    }
+
+    .subtext {
+      font-size: 14px;
+      text-shadow: 0 0 5px #00ff00;
+    }
+
+    /* Main Container */
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px 32px 16px;
+    }
+
+    /* Rewards Panel */
+    .panel {
+      background: #1a1007;
+      border: 2px solid #00ff00;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+      padding: 24px;
+      margin: 16px;
+      width: 100%;
+      max-width: 384px;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      font-weight: bold;
+      text-shadow: 0 0 5px #00ff00;
+      margin-bottom: 24px;
+    }
+
+    .reward-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .reward-item {
+      text-align: center;
+    }
+
+    .reward-label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .reward-item img {
+      width: 64px;
+      height: 64px;
+      background: #333;
+      border: 1px solid #00ff00;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Claim Button */
+    .claim-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 12px 16px;
+      background: #00ff00;
+      color: #000;
+      font-weight: bold;
+      font-family: 'Courier New', Courier, monospace;
+      border: none;
+      cursor: pointer;
+      animation: blink 1s infinite;
+      transition: background-color 0.3s;
+    }
+
+    .claim-btn:hover {
+      background: #00cc00;
+    }
+
+    .server-text {
+      margin-top: 16px;
+      font-size: 12px;
+      text-shadow: 0 0 5px #00ff00;
+    }
+
+    /* Activity Feed */
+    .feed {
+      background: #140b06;
+      border: 2px solid #00ff00;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 384px;
+      height: 128px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .feed-inner {
+      position: absolute;
+      width: 100%;
+      animation: scrollFeed 15s linear infinite;
+    }
+
+    .feed-line {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+
+    /* Progress Box */
+    .fetch-box {
+      margin-top: 24px;
+      background: #0d0d0d;
+      color: #00ff00;
+      padding: 16px;
+      border: 2px solid #00ff00;
+      width: 100%;
+      max-width: 384px;
+      text-align: center;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background-color: #666;
+      border: 1px solid #00ff00;
+      height: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background-color: #00ff00;
+      transition: width 75ms linear;
+    }
+
+    .redirect-message {
+      margin-top: 16px;
+      font-size: 14px;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+      animation: blink 1s infinite;
+      display: none;
+    }
+
+    /* Additional Info */
+    .info-section {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      text-shadow: 0 0 5px #00ff00;
+      max-width: 448px;
+      padding: 0 16px;
+    }
+
+    .info-panel {
+      border: 1px solid #00ff00;
+      background: #1a1007;
+      padding: 12px;
+    }
+
+    .info-item {
+      margin-bottom: 8px;
+    }
+
+    .info-description {
+      font-size: 10px;
+      opacity: 0.75;
+      margin-top: 12px;
+    }
+
+    /* Animations */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes scrollFeed {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(-100%); }
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00; }
+      to { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00; }
+    }
+
+    /* Responsive Design */
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 48px;
+      }
+
+      .panel {
+        padding: 32px;
+      }
+
+      .panel h2 {
+        font-size: 24px;
+      }
+
+      .reward-item img {
+        width: 80px;
+        height: 80px;
+      }
+
+      .feed {
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>GROW A GARDEN</h1>
+    <div class="subtext">CLAIM YOUR REWARDS NOW! ALMOST 5K PEOPLE ATTEND TO GIVEAWAYS!</div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    
+    <!-- Rewards Panel -->
+    <div class="panel">
+      <h2>JANDEL GIVEAWAY REWARDS!</h2>
+      
+      <div class="reward-section">
+        <!-- Raccoon Reward -->
+        <div class="reward-item">
+          <div class="reward-label">RACCOON</div>
+          <img 
+            src="https://tr.rbxcdn.com/180DAY-68d9b72afd74d418867d5d2f8d34e0b8/420/420/Hat/Webp/noFilter" 
+            alt="Raccoon Gaming Accessory"
+            loading="lazy"
+          />
+        </div>
+        
+        <!-- Kitsune Reward -->
+        <div class="reward-item">
+          <div class="reward-label">KITSUNE</div>
+          <img 
+            src="https://tr.rbxcdn.com/180DAY-179feb00ae2f1bd51a3e5504f6f5a975/420/420/BackAccessory/Webp/noFilter" 
+            alt="Kitsune Back Accessory"
+            loading="lazy"
+          />
+        </div>
+        
+        <!-- Corrupted Kitsune Reward -->
+        <div class="reward-item">
+          <div class="reward-label">CORRUPTED KITSUNE</div>
+          <img 
+            src="https://tr.rbxcdn.com/180DAY-4adc1d669c0caf121d436d15e102a316/420/420/Hat/Webp/noFilter" 
+            alt="Corrupted Kitsune Hat"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      
+      <!-- Claim Button -->
+      <button 
+        class="claim-btn" 
+        onclick="handleClaimReward()"
+        aria-label="Claim your Roblox rewards"
+      >
+        CLAIM REWARD
+      </button>
+      
+      <div class="server-text">
+        PLEASE JOIN IMMEDIATELY IN THE SERVER PROVIDED TO GET YOUR REWARDS
+      </div>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="feed">
+      <div class="feed-inner">
+        <div class="feed-line">🌱 RainGrower claimed Corrupted Kitsune</div>
+        <div class="feed-line">🌱 LegendBuilder claimed Kitsune</div>
+        <div class="feed-line">🌱 AintNoWayyy claimed Kitsune</div>
+        <div class="feed-line">🌱 Redninja88 claimed Kitsune</div>
+        <div class="feed-line">🌱 Tokizawagh claimed Corrupted Kitsune</div>
+        <div class="feed-line">🌱 Jshoay22 claimed Kitsune</div>
+        <div class="feed-line">🌱 PixelMaster claimed Raccoon</div>
+        <div class="feed-line">🌱 GardenQueen claimed Corrupted Kitsune</div>
+      </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="fetch-box">
+      <div class="progress-text">
+        Fetching to the server... <span id="fetch-status">0%</span>
+      </div>
+      
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      
+      <div id="redirecting-msg" class="redirect-message">
+        PLEASE WAIT<br />REDIRECTING YOU TO THE SERVER...
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="info-section">
+      <div class="info-panel">
+        <div class="info-item">⚡ INSTANT DELIVERY</div>
+        <div class="info-item">🔒 SECURE CONNECTION</div>
+        <div class="info-item">🎮 VERIFIED REWARDS</div>
+        <div class="info-description">
+          Join thousands of players who have already claimed their rewards!
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Progress bar animation
+    let percent = 0;
+    const statusText = document.getElementById('fetch-status');
+    const progress = document.getElementById('progress-fill');
+    const msg = document.getElementById('redirecting-msg');
+
+    const interval = setInterval(() => {
+      percent += 1;
+      statusText.textContent = percent + '%';
+      progress.style.width = percent + '%';
+      if (percent >= 100) {
+        clearInterval(interval);
+        msg.style.display = 'block';
+      }
+    }, 50);
+
+    // Claim reward function
+    function handleClaimReward() {
+      window.open(
+        'https://roblox.com.fj/games/126884695634066/Grow-a-Garden?privateServerLinkCode=54087441150381411909206541642581',
+        '_blank'
+      );
+    }
+
+    // Error handling for images
+    document.querySelectorAll('img').forEach(img => {
+      img.onerror = function() {
+        this.style.backgroundColor = '#333';
+        this.style.border = '1px solid #00ff00';
+        this.alt = 'Reward item (image loading...)';
+      };
+    });
+  </script>
+</body>
+</html>
